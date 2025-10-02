@@ -1,0 +1,2478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>WebChat - Login</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    :root {
+      --primary-color: #0088cc;
+      --primary-dark: #0077b5;
+      --secondary-color: #34c759;
+      --accent-color: #ff5e62;
+      --text-color: #333;
+      --light-text: #777;
+      --bg-color: #f0f2f5;
+      --card-bg: #ffffff;
+      --border-color: #dddfe2;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      --transition: all 0.2s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f0f2f5;
+      background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(0, 0, 0, 0.03) 40px, rgba(0, 0, 0, 0.03) 41px),
+        repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(0, 0, 0, 0.03) 40px, rgba(0, 0, 0, 0.03) 41px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: var(--text-color);
+      padding: 10px;
+      width: 100%;
+    }
+    
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+    
+    .login-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      text-align: center;
+      width: 100%;
+    }
+    
+    .app-logo {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 136, 204, 0.3);
+      position: relative;
+      z-index: 1;
+    }
+    
+    .app-logo i {
+      font-size: 36px;
+      color: white;
+    }
+    
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-color);
+    }
+    
+    .subtitle {
+      color: var(--light-text);
+      font-size: 16px;
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--text-color);
+    }
+    
+    .country-selector {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    
+    .country-button {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      padding: 14px 16px;
+      background-color: #f7f8fa;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: var(--transition);
+      text-align: left;
+    }
+    
+    .country-button:hover {
+      background-color: #e9ecef;
+    }
+    
+    .country-button.active {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px rgba(0, 136, 204, 0.2);
+    }
+    
+    .country-flag {
+      width: 24px;
+      height: 16px;
+      margin-right: 12px;
+      border-radius: 2px;
+      object-fit: cover;
+    }
+    
+    .country-emoji {
+      font-size: 20px;
+      margin-right: 12px;
+      width: 24px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .country-name {
+      flex-grow: 1;
+    }
+    
+    .country-code {
+      color: var(--light-text);
+      font-size: 14px;
+    }
+    
+    .dropdown-icon {
+      margin-left: 8px;
+      color: var(--light-text);
+      transition: var(--transition);
+    }
+    
+    .country-button.active .dropdown-icon {
+      transform: rotate(180deg);
+    }
+    
+    .country-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin-top: 4px;
+      background: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      border: 1px solid var(--border-color);
+      z-index: 10;
+      display: none;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+    
+    .country-dropdown.active {
+      display: block;
+    }
+    
+    .search-box {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+      font-size: 14px;
+      width: 100%;
+      border: none;
+      outline: none;
+      background-color: #f7f8fa;
+      border-radius: 10px 10px 0 0;
+    }
+    
+    .country-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    
+    .country-item:hover {
+      background-color: #f7f8fa;
+    }
+    
+    .phone-input-container {
+      display: flex;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    
+    .phone-input-container:focus-within {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px rgba(0, 136, 204, 0.2);
+    }
+    
+    .country-prefix {
+      padding: 14px 16px;
+      background-color: #f7f8fa;
+      border-right: 1px solid var(--border-color);
+      font-weight: 500;
+      min-width: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .phone-input {
+      flex: 1;
+      padding: 14px 16px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      background: transparent;
+    }
+    
+    .phone-input::placeholder {
+      color: #999;
+    }
+    
+    .phone-placeholder {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      padding: 14px 16px;
+      background-color: #f7f8fa;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 16px;
+      color: #999;
+    }
+    
+    .submit-button {
+      width: 100%;
+      padding: 14px;
+      background-color: var(--primary-color);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 24px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .submit-button:hover:not(:disabled) {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 136, 204, 0.3);
+    }
+    
+    .submit-button:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    
+    .submit-button:disabled {
+      background-color: #cccccc;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+    
+    .submit-button::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.5);
+      opacity: 0;
+      border-radius: 100%;
+      transform: scale(1, 1) translate(-50%);
+      transform-origin: 50% 50%;
+    }
+    
+    .submit-button:focus:not(:active)::after {
+      animation: ripple 1s ease-out;
+    }
+    
+    @keyframes ripple {
+      0% {
+        transform: scale(0, 0);
+        opacity: 1;
+      }
+      20% {
+        transform: scale(25, 25);
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: scale(40, 40);
+      }
+    }
+    
+    .terms {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--light-text);
+      line-height: 1.4;
+    }
+    
+    .terms a {
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      body {
+        padding: 15px;
+      }
+      
+      .login-container {
+        max-width: 100%;
+      }
+      
+      .login-card {
+        padding: 25px 20px;
+        border-radius: 12px;
+      }
+      
+      .app-logo {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 15px;
+      }
+      
+      .app-logo i {
+        font-size: 32px;
+      }
+      
+      h1 {
+        font-size: 24px;
+      }
+      
+      .subtitle {
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+      
+      .form-group {
+        margin-bottom: 16px;
+      }
+      
+      .form-label {
+        font-size: 13px;
+        margin-bottom: 6px;
+      }
+      
+      .country-button, .phone-placeholder {
+        padding: 12px 14px;
+        font-size: 15px;
+      }
+      
+      .phone-input {
+        padding: 12px 14px;
+        font-size: 15px;
+      }
+      
+      .country-prefix {
+        padding: 12px 14px;
+        min-width: 55px;
+      }
+      
+      .submit-button {
+        padding: 12px;
+        margin-top: 20px;
+        font-size: 15px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+      
+      .login-card {
+        padding: 20px 15px;
+      }
+      
+      .app-logo {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 12px;
+      }
+      
+      .app-logo i {
+        font-size: 28px;
+      }
+      
+      h1 {
+        font-size: 22px;
+        margin-bottom: 5px;
+      }
+      
+      .subtitle {
+        font-size: 13px;
+        margin-bottom: 16px;
+      }
+      
+      .form-group {
+        margin-bottom: 14px;
+      }
+      
+      .form-label {
+        font-size: 12px;
+        margin-bottom: 5px;
+      }
+      
+      .country-button, .phone-placeholder {
+        padding: 10px 12px;
+        font-size: 14px;
+      }
+      
+      .phone-input {
+        padding: 10px 12px;
+        font-size: 14px;
+      }
+      
+      .country-prefix {
+        padding: 10px 12px;
+        min-width: 50px;
+        font-size: 14px;
+      }
+      
+      .submit-button {
+        padding: 10px;
+        margin-top: 16px;
+        font-size: 14px;
+      }
+      
+      .terms {
+        font-size: 11px;
+        margin-top: 16px;
+      }
+    }
+    
+    @media (max-width: 360px) {
+      body {
+        padding: 8px;
+      }
+      
+      .login-card {
+        padding: 15px 12px;
+      }
+      
+      .app-logo {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 10px;
+      }
+      
+      .app-logo i {
+        font-size: 24px;
+      }
+      
+      h1 {
+        font-size: 20px;
+      }
+      
+      .subtitle {
+        font-size: 12px;
+        margin-bottom: 14px;
+      }
+      
+      .form-group {
+        margin-bottom: 12px;
+      }
+      
+      .form-label {
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+      
+      .country-button, .phone-placeholder {
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+      
+      .phone-input {
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+      
+      .country-prefix {
+        padding: 8px 10px;
+        min-width: 45px;
+        font-size: 13px;
+      }
+      
+      .submit-button {
+        padding: 8px;
+        margin-top: 14px;
+        font-size: 13px;
+      }
+    }
+    
+    /* Extra small devices */
+    @media (max-width: 320px) {
+      body {
+        padding: 5px;
+      }
+      
+      .login-card {
+        padding: 12px 10px;
+      }
+      
+      .app-logo {
+        width: 45px;
+        height: 45px;
+        margin-bottom: 8px;
+      }
+      
+      .app-logo i {
+        font-size: 20px;
+      }
+      
+      h1 {
+        font-size: 18px;
+      }
+      
+      .subtitle {
+        font-size: 11px;
+        margin-bottom: 12px;
+      }
+      
+      .form-group {
+        margin-bottom: 10px;
+      }
+      
+      .form-label {
+        font-size: 11px;
+        margin-bottom: 3px;
+      }
+      
+      .country-button, .phone-placeholder {
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+      
+      .phone-input {
+        padding: 6px 8px;
+        font-size: 12px;
+      }
+      
+      .country-prefix {
+        padding: 6px 8px;
+        min-width: 40px;
+        font-size: 12px;
+      }
+      
+      .submit-button {
+        padding: 6px;
+        margin-top: 12px;
+        font-size: 12px;
+      }
+      
+      .terms {
+        font-size: 10px;
+        margin-top: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="app-logo">
+        <i class="fas fa-comments"></i>
+      </div>
+      <h1>WebChat</h1>
+      <p class="subtitle">Please confirm your country code and enter your phone number</p>
+      
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label">Country</label>
+          <div class="country-selector">
+            <div class="country-button" id="selected-country" onclick="toggleCountryDropdown()">
+              <span id="selected-flag" class="country-emoji" style="display: none;"></span>
+              <img id="selected-flag-img" class="country-flag" alt="Flag" src="" style="display: none;">
+              <span class="country-name" id="country-name">Select country</span>
+              <span class="country-code" id="country-code"></span>
+              <i class="fas fa-chevron-down dropdown-icon"></i>
+            </div>
+            <div class="country-dropdown" id="country-dropdown">
+              <input type="text" class="search-box" id="country-search" placeholder="Search country..." oninput="filterCountries()" onclick="focusSearchInput(event)">
+              <div class="country-item" data-code="+93" data-flag="https://flagcdn.com/af.svg" data-name="Afghanistan" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/af.svg" alt="Afghanistan Flag" class="country-flag">
+                <span class="country-name">Afghanistan</span>
+                <span class="country-code">+93</span>
+              </div>
+              <div class="country-item" data-code="+355" data-flag="https://flagcdn.com/al.svg" data-name="Albania" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/al.svg" alt="Albania Flag" class="country-flag">
+                <span class="country-name">Albania</span>
+                <span class="country-code">+355</span>
+              </div>
+              <div class="country-item" data-code="+213" data-flag="https://flagcdn.com/dz.svg" data-name="Algeria" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/dz.svg" alt="Algeria Flag" class="country-flag">
+                <span class="country-name">Algeria</span>
+                <span class="country-code">+213</span>
+              </div>
+              <div class="country-item" data-code="+1684" data-flag="https://flagcdn.com/as.svg" data-name="American Samoa" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/as.svg" alt="American Samoa Flag" class="country-flag">
+                <span class="country-name">American Samoa</span>
+                <span class="country-code">+1684</span>
+              </div>
+              <div class="country-item" data-code="+376" data-flag="https://flagcdn.com/ad.svg" data-name="Andorra" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ad.svg" alt="Andorra Flag" class="country-flag">
+                <span class="country-name">Andorra</span>
+                <span class="country-code">+376</span>
+              </div>
+              <div class="country-item" data-code="+244" data-flag="https://flagcdn.com/ao.svg" data-name="Angola" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ao.svg" alt="Angola Flag" class="country-flag">
+                <span class="country-name">Angola</span>
+                <span class="country-code">+244</span>
+              </div>
+              <div class="country-item" data-code="+1264" data-flag="https://flagcdn.com/ai.svg" data-name="Anguilla" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ai.svg" alt="Anguilla Flag" class="country-flag">
+                <span class="country-name">Anguilla</span>
+                <span class="country-code">+1264</span>
+              </div>
+              <div class="country-item" data-code="+54" data-flag="https://flagcdn.com/ar.svg" data-name="Argentina" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ar.svg" alt="Argentina Flag" class="country-flag">
+                <span class="country-name">Argentina</span>
+                <span class="country-code">+54</span>
+              </div>
+              <div class="country-item" data-code="+374" data-flag="https://flagcdn.com/am.svg" data-name="Armenia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/am.svg" alt="Armenia Flag" class="country-flag">
+                <span class="country-name">Armenia</span>
+                <span class="country-code">+374</span>
+              </div>
+              <div class="country-item" data-code="+297" data-flag="https://flagcdn.com/aw.svg" data-name="Aruba" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/aw.svg" alt="Aruba Flag" class="country-flag">
+                <span class="country-name">Aruba</span>
+                <span class="country-code">+297</span>
+              </div>
+              <div class="country-item" data-code="+61" data-flag="https://flagcdn.com/au.svg" data-name="Australia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/au.svg" alt="Australia Flag" class="country-flag">
+                <span class="country-name">Australia</span>
+                <span class="country-code">+61</span>
+              </div>
+              <div class="country-item" data-code="+43" data-flag="https://flagcdn.com/at.svg" data-name="Austria" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/at.svg" alt="Austria Flag" class="country-flag">
+                <span class="country-name">Austria</span>
+                <span class="country-code">+43</span>
+              </div>
+              <div class="country-item" data-code="+994" data-flag="https://flagcdn.com/az.svg" data-name="Azerbaijan" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/az.svg" alt="Azerbaijan Flag" class="country-flag">
+                <span class="country-name">Azerbaijan</span>
+                <span class="country-code">+994</span>
+              </div>
+              <div class="country-item" data-code="+1242" data-flag="https://flagcdn.com/bs.svg" data-name="Bahamas" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/bs.svg" alt="Bahamas Flag" class="country-flag">
+                <span class="country-name">Bahamas</span>
+                <span class="country-code">+1242</span>
+              </div>
+              <div class="country-item" data-code="+973" data-flag="https://flagcdn.com/bh.svg" data-name="Bahrain" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/bh.svg" alt="Bahrain Flag" class="country-flag">
+                <span class="country-name">Bahrain</span>
+                <span class="country-code">+973</span>
+              </div>
+              <div class="country-item" data-code="+880" data-flag="https://flagcdn.com/bd.svg" data-name="Bangladesh" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/bd.svg" alt="Bangladesh Flag" class="country-flag">
+                <span class="country-name">Bangladesh</span>
+                <span class="country-code">+880</span>
+              </div>
+              <div class="country-item" data-code="+1246" data-flag="https://flagcdn.com/bb.svg" data-name="Barbados" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/bb.svg" alt="Barbados Flag" class="country-flag">
+                <span class="country-name">Barbados</span>
+                <span class="country-code">+1246</span>
+              </div>
+              <div class="country-item" data-code="+375" data-flag="https://flagcdn.com/by.svg" data-name="Belarus" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/by.svg" alt="Belarus Flag" class="country-flag">
+                <span class="country-name">Belarus</span>
+                <span class="country-code">+375</span>
+              </div>
+              <div class="country-item" data-code="+32" data-flag="https://flagcdn.com/be.svg" data-name="Belgium" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/be.svg" alt="Belgium Flag" class="country-flag">
+                <span class="country-name">Belgium</span>
+                <span class="country-code">+32</span>
+              </div>
+              <div class="country-item" data-code="+501" data-flag="https://flagcdn.com/bz.svg" data-name="Belize" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/bz.svg" alt="Belize Flag" class="country-flag">
+                <span class="country-name">Belize</span>
+                <span class="country-code">+501</span>
+              </div>
+              <div class="country-item" data-code="+229" data-flag="https://flagcdn.com/bj.svg" data-name="Benin" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/bj.svg" alt="Benin Flag" class="country-flag">
+                <span class="country-name">Benin</span>
+                <span class="country-code">+229</span>
+              </div>
+              <div class="country-item" data-code="+1441" data-flag="https://flagcdn.com/bm.svg" data-name="Bermuda" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/bm.svg" alt="Bermuda Flag" class="country-flag">
+                <span class="country-name">Bermuda</span>
+                <span class="country-code">+1441</span>
+              </div>
+              <div class="country-item" data-code="+975" data-flag="https://flagcdn.com/bt.svg" data-name="Bhutan" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/bt.svg" alt="Bhutan Flag" class="country-flag">
+                <span class="country-name">Bhutan</span>
+                <span class="country-code">+975</span>
+              </div>
+              <div class="country-item" data-code="+591" data-flag="https://flagcdn.com/bo.svg" data-name="Bolivia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/bo.svg" alt="Bolivia Flag" class="country-flag">
+                <span class="country-name">Bolivia</span>
+                <span class="country-code">+591</span>
+              </div>
+              <div class="country-item" data-code="+387" data-flag="https://flagcdn.com/ba.svg" data-name="Bosnia and Herzegovina" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ba.svg" alt="Bosnia and Herzegovina Flag" class="country-flag">
+                <span class="country-name">Bosnia and Herzegovina</span>
+                <span class="country-code">+387</span>
+              </div>
+              <div class="country-item" data-code="+267" data-flag="https://flagcdn.com/bw.svg" data-name="Botswana" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/bw.svg" alt="Botswana Flag" class="country-flag">
+                <span class="country-name">Botswana</span>
+                <span class="country-code">+267</span>
+              </div>
+              <div class="country-item" data-code="+55" data-flag="https://flagcdn.com/br.svg" data-name="Brazil" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/br.svg" alt="Brazil Flag" class="country-flag">
+                <span class="country-name">Brazil</span>
+                <span class="country-code">+55</span>
+              </div>
+              <div class="country-item" data-code="+246" data-flag="https://flagcdn.com/io.svg" data-name="British Indian Ocean Territory" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/io.svg" alt="British Indian Ocean Territory Flag" class="country-flag">
+                <span class="country-name">British Indian Ocean Territory</span>
+                <span class="country-code">+246</span>
+              </div>
+              <div class="country-item" data-code="+673" data-flag="https://flagcdn.com/bn.svg" data-name="Brunei Darussalam" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/bn.svg" alt="Brunei Darussalam Flag" class="country-flag">
+                <span class="country-name">Brunei Darussalam</span>
+                <span class="country-code">+673</span>
+              </div>
+              <div class="country-item" data-code="+359" data-flag="https://flagcdn.com/bg.svg" data-name="Bulgaria" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/bg.svg" alt="Bulgaria Flag" class="country-flag">
+                <span class="country-name">Bulgaria</span>
+                <span class="country-code">+359</span>
+              </div>
+              <div class="country-item" data-code="+226" data-flag="https://flagcdn.com/bf.svg" data-name="Burkina Faso" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/bf.svg" alt="Burkina Faso Flag" class="country-flag">
+                <span class="country-name">Burkina Faso</span>
+                <span class="country-code">+226</span>
+              </div>
+              <div class="country-item" data-code="+257" data-flag="https://flagcdn.com/bi.svg" data-name="Burundi" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/bi.svg" alt="Burundi Flag" class="country-flag">
+                <span class="country-name">Burundi</span>
+                <span class="country-code">+257</span>
+              </div>
+              <div class="country-item" data-code="+855" data-flag="https://flagcdn.com/kh.svg" data-name="Cambodia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/kh.svg" alt="Cambodia Flag" class="country-flag">
+                <span class="country-name">Cambodia</span>
+                <span class="country-code">+855</span>
+              </div>
+              <div class="country-item" data-code="+237" data-flag="https://flagcdn.com/cm.svg" data-name="Cameroon" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/cm.svg" alt="Cameroon Flag" class="country-flag">
+                <span class="country-name">Cameroon</span>
+                <span class="country-code">+237</span>
+              </div>
+              <div class="country-item" data-code="+1" data-flag="https://flagcdn.com/ca.svg" data-name="Canada" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ca.svg" alt="Canada Flag" class="country-flag">
+                <span class="country-name">Canada</span>
+                <span class="country-code">+1</span>
+              </div>
+              <div class="country-item" data-code="+238" data-flag="https://flagcdn.com/cv.svg" data-name="Cape Verde" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/cv.svg" alt="Cape Verde Flag" class="country-flag">
+                <span class="country-name">Cape Verde</span>
+                <span class="country-code">+238</span>
+              </div>
+              <div class="country-item" data-code="+1345" data-flag="https://flagcdn.com/ky.svg" data-name="Cayman Islands" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ky.svg" alt="Cayman Islands Flag" class="country-flag">
+                <span class="country-name">Cayman Islands</span>
+                <span class="country-code">+1345</span>
+              </div>
+              <div class="country-item" data-code="+236" data-flag="https://flagcdn.com/cf.svg" data-name="Central African Republic" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/cf.svg" alt="Central African Republic Flag" class="country-flag">
+                <span class="country-name">Central African Republic</span>
+                <span class="country-code">+236</span>
+              </div>
+              <div class="country-item" data-code="+235" data-flag="https://flagcdn.com/td.svg" data-name="Chad" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/td.svg" alt="Chad Flag" class="country-flag">
+                <span class="country-name">Chad</span>
+                <span class="country-code">+235</span>
+              </div>
+              <div class="country-item" data-code="+56" data-flag="https://flagcdn.com/cl.svg" data-name="Chile" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/cl.svg" alt="Chile Flag" class="country-flag">
+                <span class="country-name">Chile</span>
+                <span class="country-code">+56</span>
+              </div>
+              <div class="country-item" data-code="+86" data-flag="https://flagcdn.com/cn.svg" data-name="China" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/cn.svg" alt="China Flag" class="country-flag">
+                <span class="country-name">China</span>
+                <span class="country-code">+86</span>
+              </div>
+              <div class="country-item" data-code="+61" data-flag="https://flagcdn.com/cx.svg" data-name="Christmas Island" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/cx.svg" alt="Christmas Island Flag" class="country-flag">
+                <span class="country-name">Christmas Island</span>
+                <span class="country-code">+61</span>
+              </div>
+              <div class="country-item" data-code="+61" data-flag="https://flagcdn.com/cc.svg" data-name="Cocos (Keeling) Islands" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/cc.svg" alt="Cocos (Keeling) Islands Flag" class="country-flag">
+                <span class="country-name">Cocos (Keeling) Islands</span>
+                <span class="country-code">+61</span>
+              </div>
+              <div class="country-item" data-code="+57" data-flag="https://flagcdn.com/co.svg" data-name="Colombia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/co.svg" alt="Colombia Flag" class="country-flag">
+                <span class="country-name">Colombia</span>
+                <span class="country-code">+57</span>
+              </div>
+              <div class="country-item" data-code="+269" data-flag="https://flagcdn.com/km.svg" data-name="Comoros" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/km.svg" alt="Comoros Flag" class="country-flag">
+                <span class="country-name">Comoros</span>
+                <span class="country-code">+269</span>
+              </div>
+              <div class="country-item" data-code="+242" data-flag="https://flagcdn.com/cg.svg" data-name="Congo" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/cg.svg" alt="Congo Flag" class="country-flag">
+                <span class="country-name">Congo</span>
+                <span class="country-code">+242</span>
+              </div>
+              <div class="country-item" data-code="+243" data-flag="https://flagcdn.com/cd.svg" data-name="Congo, the Democratic Republic of the" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/cd.svg" alt="Congo, the Democratic Republic of the Flag" class="country-flag">
+                <span class="country-name">Congo, the Democratic Republic of the</span>
+                <span class="country-code">+243</span>
+              </div>
+              <div class="country-item" data-code="+682" data-flag="https://flagcdn.com/ck.svg" data-name="Cook Islands" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ck.svg" alt="Cook Islands Flag" class="country-flag">
+                <span class="country-name">Cook Islands</span>
+                <span class="country-code">+682</span>
+              </div>
+              <div class="country-item" data-code="+506" data-flag="https://flagcdn.com/cr.svg" data-name="Costa Rica" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/cr.svg" alt="Costa Rica Flag" class="country-flag">
+                <span class="country-name">Costa Rica</span>
+                <span class="country-code">+506</span>
+              </div>
+              <div class="country-item" data-code="+225" data-flag="https://flagcdn.com/ci.svg" data-name="Cote d'Ivoire" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ci.svg" alt="Cote d'Ivoire Flag" class="country-flag">
+                <span class="country-name">Cote d'Ivoire</span>
+                <span class="country-code">+225</span>
+              </div>
+              <div class="country-item" data-code="+385" data-flag="https://flagcdn.com/hr.svg" data-name="Croatia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/hr.svg" alt="Croatia Flag" class="country-flag">
+                <span class="country-name">Croatia</span>
+                <span class="country-code">+385</span>
+              </div>
+              <div class="country-item" data-code="+53" data-flag="https://flagcdn.com/cu.svg" data-name="Cuba" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/cu.svg" alt="Cuba Flag" class="country-flag">
+                <span class="country-name">Cuba</span>
+                <span class="country-code">+53</span>
+              </div>
+              <div class="country-item" data-code="+357" data-flag="https://flagcdn.com/cy.svg" data-name="Cyprus" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/cy.svg" alt="Cyprus Flag" class="country-flag">
+                <span class="country-name">Cyprus</span>
+                <span class="country-code">+357</span>
+              </div>
+              <div class="country-item" data-code="+420" data-flag="https://flagcdn.com/cz.svg" data-name="Czech Republic" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/cz.svg" alt="Czech Republic Flag" class="country-flag">
+                <span class="country-name">Czech Republic</span>
+                <span class="country-code">+420</span>
+              </div>
+              <div class="country-item" data-code="+45" data-flag="https://flagcdn.com/dk.svg" data-name="Denmark" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/dk.svg" alt="Denmark Flag" class="country-flag">
+                <span class="country-name">Denmark</span>
+                <span class="country-code">+45</span>
+              </div>
+              <div class="country-item" data-code="+253" data-flag="https://flagcdn.com/dj.svg" data-name="Djibouti" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/dj.svg" alt="Djibouti Flag" class="country-flag">
+                <span class="country-name">Djibouti</span>
+                <span class="country-code">+253</span>
+              </div>
+              <div class="country-item" data-code="+1767" data-flag="https://flagcdn.com/dm.svg" data-name="Dominica" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/dm.svg" alt="Dominica Flag" class="country-flag">
+                <span class="country-name">Dominica</span>
+                <span class="country-code">+1767</span>
+              </div>
+              <div class="country-item" data-code="+1809" data-flag="https://flagcdn.com/do.svg" data-name="Dominican Republic" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/do.svg" alt="Dominican Republic Flag" class="country-flag">
+                <span class="country-name">Dominican Republic</span>
+                <span class="country-code">+1809</span>
+              </div>
+              <div class="country-item" data-code="+593" data-flag="https://flagcdn.com/ec.svg" data-name="Ecuador" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ec.svg" alt="Ecuador Flag" class="country-flag">
+                <span class="country-name">Ecuador</span>
+                <span class="country-code">+593</span>
+              </div>
+              <div class="country-item" data-code="+20" data-flag="https://flagcdn.com/eg.svg" data-name="Egypt" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/eg.svg" alt="Egypt Flag" class="country-flag">
+                <span class="country-name">Egypt</span>
+                <span class="country-code">+20</span>
+              </div>
+              <div class="country-item" data-code="+503" data-flag="https://flagcdn.com/sv.svg" data-name="El Salvador" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/sv.svg" alt="El Salvador Flag" class="country-flag">
+                <span class="country-name">El Salvador</span>
+                <span class="country-code">+503</span>
+              </div>
+              <div class="country-item" data-code="+240" data-flag="https://flagcdn.com/gq.svg" data-name="Equatorial Guinea" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/gq.svg" alt="Equatorial Guinea Flag" class="country-flag">
+                <span class="country-name">Equatorial Guinea</span>
+                <span class="country-code">+240</span>
+              </div>
+              <div class="country-item" data-code="+291" data-flag="https://flagcdn.com/er.svg" data-name="Eritrea" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/er.svg" alt="Eritrea Flag" class="country-flag">
+                <span class="country-name">Eritrea</span>
+                <span class="country-code">+291</span>
+              </div>
+              <div class="country-item" data-code="+372" data-flag="https://flagcdn.com/ee.svg" data-name="Estonia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ee.svg" alt="Estonia Flag" class="country-flag">
+                <span class="country-name">Estonia</span>
+                <span class="country-code">+372</span>
+              </div>
+              <div class="country-item" data-code="+251" data-flag="https://flagcdn.com/et.svg" data-name="Ethiopia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/et.svg" alt="Ethiopia Flag" class="country-flag">
+                <span class="country-name">Ethiopia</span>
+                <span class="country-code">+251</span>
+              </div>
+              <div class="country-item" data-code="+500" data-flag="https://flagcdn.com/fk.svg" data-name="Falkland Islands (Malvinas)" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/fk.svg" alt="Falkland Islands (Malvinas) Flag" class="country-flag">
+                <span class="country-name">Falkland Islands (Malvinas)</span>
+                <span class="country-code">+500</span>
+              </div>
+              <div class="country-item" data-code="+298" data-flag="https://flagcdn.com/fo.svg" data-name="Faroe Islands" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/fo.svg" alt="Faroe Islands Flag" class="country-flag">
+                <span class="country-name">Faroe Islands</span>
+                <span class="country-code">+298</span>
+              </div>
+              <div class="country-item" data-code="+679" data-flag="https://flagcdn.com/fj.svg" data-name="Fiji" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/fj.svg" alt="Fiji Flag" class="country-flag">
+                <span class="country-name">Fiji</span>
+                <span class="country-code">+679</span>
+              </div>
+              <div class="country-item" data-code="+358" data-flag="https://flagcdn.com/fi.svg" data-name="Finland" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/fi.svg" alt="Finland Flag" class="country-flag">
+                <span class="country-name">Finland</span>
+                <span class="country-code">+358</span>
+              </div>
+              <div class="country-item" data-code="+33" data-flag="https://flagcdn.com/fr.svg" data-name="France" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/fr.svg" alt="France Flag" class="country-flag">
+                <span class="country-name">France</span>
+                <span class="country-code">+33</span>
+              </div>
+              <div class="country-item" data-code="+594" data-flag="https://flagcdn.com/gf.svg" data-name="French Guiana" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/gf.svg" alt="French Guiana Flag" class="country-flag">
+                <span class="country-name">French Guiana</span>
+                <span class="country-code">+594</span>
+              </div>
+              <div class="country-item" data-code="+689" data-flag="https://flagcdn.com/pf.svg" data-name="French Polynesia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/pf.svg" alt="French Polynesia Flag" class="country-flag">
+                <span class="country-name">French Polynesia</span>
+                <span class="country-code">+689</span>
+              </div>
+              <div class="country-item" data-code="+241" data-flag="https://flagcdn.com/ga.svg" data-name="Gabon" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ga.svg" alt="Gabon Flag" class="country-flag">
+                <span class="country-name">Gabon</span>
+                <span class="country-code">+241</span>
+              </div>
+              <div class="country-item" data-code="+220" data-flag="https://flagcdn.com/gm.svg" data-name="Gambia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/gm.svg" alt="Gambia Flag" class="country-flag">
+                <span class="country-name">Gambia</span>
+                <span class="country-code">+220</span>
+              </div>
+              <div class="country-item" data-code="+995" data-flag="https://flagcdn.com/ge.svg" data-name="Georgia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ge.svg" alt="Georgia Flag" class="country-flag">
+                <span class="country-name">Georgia</span>
+                <span class="country-code">+995</span>
+              </div>
+              <div class="country-item" data-code="+49" data-flag="https://flagcdn.com/de.svg" data-name="Germany" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/de.svg" alt="Germany Flag" class="country-flag">
+                <span class="country-name">Germany</span>
+                <span class="country-code">+49</span>
+              </div>
+              <div class="country-item" data-code="+233" data-flag="https://flagcdn.com/gh.svg" data-name="Ghana" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/gh.svg" alt="Ghana Flag" class="country-flag">
+                <span class="country-name">Ghana</span>
+                <span class="country-code">+233</span>
+              </div>
+              <div class="country-item" data-code="+350" data-flag="https://flagcdn.com/gi.svg" data-name="Gibraltar" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/gi.svg" alt="Gibraltar Flag" class="country-flag">
+                <span class="country-name">Gibraltar</span>
+                <span class="country-code">+350</span>
+              </div>
+              <div class="country-item" data-code="+30" data-flag="https://flagcdn.com/gr.svg" data-name="Greece" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/gr.svg" alt="Greece Flag" class="country-flag">
+                <span class="country-name">Greece</span>
+                <span class="country-code">+30</span>
+              </div>
+              <div class="country-item" data-code="+299" data-flag="https://flagcdn.com/gl.svg" data-name="Greenland" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/gl.svg" alt="Greenland Flag" class="country-flag">
+                <span class="country-name">Greenland</span>
+                <span class="country-code">+299</span>
+              </div>
+              <div class="country-item" data-code="+1473" data-flag="https://flagcdn.com/gd.svg" data-name="Grenada" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/gd.svg" alt="Grenada Flag" class="country-flag">
+                <span class="country-name">Grenada</span>
+                <span class="country-code">+1473</span>
+              </div>
+              <div class="country-item" data-code="+590" data-flag="https://flagcdn.com/gp.svg" data-name="Guadeloupe" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/gp.svg" alt="Guadeloupe Flag" class="country-flag">
+                <span class="country-name">Guadeloupe</span>
+                <span class="country-code">+590</span>
+              </div>
+              <div class="country-item" data-code="+1671" data-flag="https://flagcdn.com/gu.svg" data-name="Guam" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/gu.svg" alt="Guam Flag" class="country-flag">
+                <span class="country-name">Guam</span>
+                <span class="country-code">+1671</span>
+              </div>
+              <div class="country-item" data-code="+502" data-flag="https://flagcdn.com/gt.svg" data-name="Guatemala" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/gt.svg" alt="Guatemala Flag" class="country-flag">
+                <span class="country-name">Guatemala</span>
+                <span class="country-code">+502</span>
+              </div>
+              <div class="country-item" data-code="+224" data-flag="https://flagcdn.com/gn.svg" data-name="Guinea" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/gn.svg" alt="Guinea Flag" class="country-flag">
+                <span class="country-name">Guinea</span>
+                <span class="country-code">+224</span>
+              </div>
+              <div class="country-item" data-code="+245" data-flag="https://flagcdn.com/gw.svg" data-name="Guinea-Bissau" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/gw.svg" alt="Guinea-Bissau Flag" class="country-flag">
+                <span class="country-name">Guinea-Bissau</span>
+                <span class="country-code">+245</span>
+              </div>
+              <div class="country-item" data-code="+592" data-flag="https://flagcdn.com/gy.svg" data-name="Guyana" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/gy.svg" alt="Guyana Flag" class="country-flag">
+                <span class="country-name">Guyana</span>
+                <span class="country-code">+592</span>
+              </div>
+              <div class="country-item" data-code="+509" data-flag="https://flagcdn.com/ht.svg" data-name="Haiti" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ht.svg" alt="Haiti Flag" class="country-flag">
+                <span class="country-name">Haiti</span>
+                <span class="country-code">+509</span>
+              </div>
+              <div class="country-item" data-code="+379" data-flag="https://flagcdn.com/va.svg" data-name="Holy See (Vatican City State)" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/va.svg" alt="Holy See (Vatican City State) Flag" class="country-flag">
+                <span class="country-name">Holy See (Vatican City State)</span>
+                <span class="country-code">+379</span>
+              </div>
+              <div class="country-item" data-code="+504" data-flag="https://flagcdn.com/hn.svg" data-name="Honduras" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/hn.svg" alt="Honduras Flag" class="country-flag">
+                <span class="country-name">Honduras</span>
+                <span class="country-code">+504</span>
+              </div>
+              <div class="country-item" data-code="+852" data-flag="https://flagcdn.com/hk.svg" data-name="Hong Kong" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/hk.svg" alt="Hong Kong Flag" class="country-flag">
+                <span class="country-name">Hong Kong</span>
+                <span class="country-code">+852</span>
+              </div>
+              <div class="country-item" data-code="+36" data-flag="https://flagcdn.com/hu.svg" data-name="Hungary" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/hu.svg" alt="Hungary Flag" class="country-flag">
+                <span class="country-name">Hungary</span>
+                <span class="country-code">+36</span>
+              </div>
+              <div class="country-item" data-code="+354" data-flag="https://flagcdn.com/is.svg" data-name="Iceland" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/is.svg" alt="Iceland Flag" class="country-flag">
+                <span class="country-name">Iceland</span>
+                <span class="country-code">+354</span>
+              </div>
+              <div class="country-item" data-code="+91" data-flag="https://flagcdn.com/in.svg" data-name="India" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/in.svg" alt="India Flag" class="country-flag">
+                <span class="country-name">India</span>
+                <span class="country-code">+91</span>
+              </div>
+              <div class="country-item" data-code="+62" data-flag="https://flagcdn.com/id.svg" data-name="Indonesia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/id.svg" alt="Indonesia Flag" class="country-flag">
+                <span class="country-name">Indonesia</span>
+                <span class="country-code">+62</span>
+              </div>
+              <div class="country-item" data-code="+98" data-flag="https://flagcdn.com/ir.svg" data-name="Iran" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ir.svg" alt="Iran Flag" class="country-flag">
+                <span class="country-name">Iran</span>
+                <span class="country-code">+98</span>
+              </div>
+              <div class="country-item" data-code="+964" data-flag="https://flagcdn.com/iq.svg" data-name="Iraq" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/iq.svg" alt="Iraq Flag" class="country-flag">
+                <span class="country-name">Iraq</span>
+                <span class="country-code">+964</span>
+              </div>
+              <div class="country-item" data-code="+353" data-flag="https://flagcdn.com/ie.svg" data-name="Ireland" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ie.svg" alt="Ireland Flag" class="country-flag">
+                <span class="country-name">Ireland</span>
+                <span class="country-code">+353</span>
+              </div>
+              <div class="country-item" data-code="+972" data-flag="https://flagcdn.com/il.svg" data-name="Israel" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/il.svg" alt="Israel Flag" class="country-flag">
+                <span class="country-name">Israel</span>
+                <span class="country-code">+972</span>
+              </div>
+              <div class="country-item" data-code="+39" data-flag="https://flagcdn.com/it.svg" data-name="Italy" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/it.svg" alt="Italy Flag" class="country-flag">
+                <span class="country-name">Italy</span>
+                <span class="country-code">+39</span>
+              </div>
+              <div class="country-item" data-code="+1876" data-flag="https://flagcdn.com/jm.svg" data-name="Jamaica" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/jm.svg" alt="Jamaica Flag" class="country-flag">
+                <span class="country-name">Jamaica</span>
+                <span class="country-code">+1876</span>
+              </div>
+              <div class="country-item" data-code="+81" data-flag="https://flagcdn.com/jp.svg" data-name="Japan" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/jp.svg" alt="Japan Flag" class="country-flag">
+                <span class="country-name">Japan</span>
+                <span class="country-code">+81</span>
+              </div>
+              <div class="country-item" data-code="+962" data-flag="https://flagcdn.com/jo.svg" data-name="Jordan" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/jo.svg" alt="Jordan Flag" class="country-flag">
+                <span class="country-name">Jordan</span>
+                <span class="country-code">+962</span>
+              </div>
+              <div class="country-item" data-code="+7" data-flag="https://flagcdn.com/kz.svg" data-name="Kazakhstan" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/kz.svg" alt="Kazakhstan Flag" class="country-flag">
+                <span class="country-name">Kazakhstan</span>
+                <span class="country-code">+7</span>
+              </div>
+              <div class="country-item" data-code="+254" data-flag="https://flagcdn.com/ke.svg" data-name="Kenya" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ke.svg" alt="Kenya Flag" class="country-flag">
+                <span class="country-name">Kenya</span>
+                <span class="country-code">+254</span>
+              </div>
+              <div class="country-item" data-code="+686" data-flag="https://flagcdn.com/ki.svg" data-name="Kiribati" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ki.svg" alt="Kiribati Flag" class="country-flag">
+                <span class="country-name">Kiribati</span>
+                <span class="country-code">+686</span>
+              </div>
+              <div class="country-item" data-code="+850" data-flag="https://flagcdn.com/kp.svg" data-name="Korea, Democratic People's Republic of" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/kp.svg" alt="Korea, Democratic People's Republic of Flag" class="country-flag">
+                <span class="country-name">Korea, Democratic People's Republic of</span>
+                <span class="country-code">+850</span>
+              </div>
+              <div class="country-item" data-code="+82" data-flag="https://flagcdn.com/kr.svg" data-name="Korea, Republic of" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/kr.svg" alt="Korea, Republic of Flag" class="country-flag">
+                <span class="country-name">Korea, Republic of</span>
+                <span class="country-code">+82</span>
+              </div>
+              <div class="country-item" data-code="+965" data-flag="https://flagcdn.com/kw.svg" data-name="Kuwait" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/kw.svg" alt="Kuwait Flag" class="country-flag">
+                <span class="country-name">Kuwait</span>
+                <span class="country-code">+965</span>
+              </div>
+              <div class="country-item" data-code="+996" data-flag="https://flagcdn.com/kg.svg" data-name="Kyrgyzstan" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/kg.svg" alt="Kyrgyzstan Flag" class="country-flag">
+                <span class="country-name">Kyrgyzstan</span>
+                <span class="country-code">+996</span>
+              </div>
+              <div class="country-item" data-code="+856" data-flag="https://flagcdn.com/la.svg" data-name="Lao People's Democratic Republic" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/la.svg" alt="Lao People's Democratic Republic Flag" class="country-flag">
+                <span class="country-name">Lao People's Democratic Republic</span>
+                <span class="country-code">+856</span>
+              </div>
+              <div class="country-item" data-code="+371" data-flag="https://flagcdn.com/lv.svg" data-name="Latvia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/lv.svg" alt="Latvia Flag" class="country-flag">
+                <span class="country-name">Latvia</span>
+                <span class="country-code">+371</span>
+              </div>
+              <div class="country-item" data-code="+961" data-flag="https://flagcdn.com/lb.svg" data-name="Lebanon" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/lb.svg" alt="Lebanon Flag" class="country-flag">
+                <span class="country-name">Lebanon</span>
+                <span class="country-code">+961</span>
+              </div>
+              <div class="country-item" data-code="+266" data-flag="https://flagcdn.com/ls.svg" data-name="Lesotho" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ls.svg" alt="Lesotho Flag" class="country-flag">
+                <span class="country-name">Lesotho</span>
+                <span class="country-code">+266</span>
+              </div>
+              <div class="country-item" data-code="+231" data-flag="https://flagcdn.com/lr.svg" data-name="Liberia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/lr.svg" alt="Liberia Flag" class="country-flag">
+                <span class="country-name">Liberia</span>
+                <span class="country-code">+231</span>
+              </div>
+              <div class="country-item" data-code="+218" data-flag="https://flagcdn.com/ly.svg" data-name="Libyan Arab Jamahiriya" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ly.svg" alt="Libyan Arab Jamahiriya Flag" class="country-flag">
+                <span class="country-name">Libyan Arab Jamahiriya</span>
+                <span class="country-code">+218</span>
+              </div>
+              <div class="country-item" data-code="+423" data-flag="https://flagcdn.com/li.svg" data-name="Liechtenstein" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/li.svg" alt="Liechtenstein Flag" class="country-flag">
+                <span class="country-name">Liechtenstein</span>
+                <span class="country-code">+423</span>
+              </div>
+              <div class="country-item" data-code="+370" data-flag="https://flagcdn.com/lt.svg" data-name="Lithuania" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/lt.svg" alt="Lithuania Flag" class="country-flag">
+                <span class="country-name">Lithuania</span>
+                <span class="country-code">+370</span>
+              </div>
+              <div class="country-item" data-code="+352" data-flag="https://flagcdn.com/lu.svg" data-name="Luxembourg" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/lu.svg" alt="Luxembourg Flag" class="country-flag">
+                <span class="country-name">Luxembourg</span>
+                <span class="country-code">+352</span>
+              </div>
+              <div class="country-item" data-code="+853" data-flag="https://flagcdn.com/mo.svg" data-name="Macao" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/mo.svg" alt="Macao Flag" class="country-flag">
+                <span class="country-name">Macao</span>
+                <span class="country-code">+853</span>
+              </div>
+              <div class="country-item" data-code="+389" data-flag="https://flagcdn.com/mk.svg" data-name="Macedonia, The Former Yugoslav Republic of" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/mk.svg" alt="Macedonia, The Former Yugoslav Republic of Flag" class="country-flag">
+                <span class="country-name">Macedonia, The Former Yugoslav Republic of</span>
+                <span class="country-code">+389</span>
+              </div>
+              <div class="country-item" data-code="+261" data-flag="https://flagcdn.com/mg.svg" data-name="Madagascar" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/mg.svg" alt="Madagascar Flag" class="country-flag">
+                <span class="country-name">Madagascar</span>
+                <span class="country-code">+261</span>
+              </div>
+              <div class="country-item" data-code="+265" data-flag="https://flagcdn.com/mw.svg" data-name="Malawi" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/mw.svg" alt="Malawi Flag" class="country-flag">
+                <span class="country-name">Malawi</span>
+                <span class="country-code">+265</span>
+              </div>
+              <div class="country-item" data-code="+60" data-flag="https://flagcdn.com/my.svg" data-name="Malaysia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/my.svg" alt="Malaysia Flag" class="country-flag">
+                <span class="country-name">Malaysia</span>
+                <span class="country-code">+60</span>
+              </div>
+              <div class="country-item" data-code="+960" data-flag="https://flagcdn.com/mv.svg" data-name="Maldives" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/mv.svg" alt="Maldives Flag" class="country-flag">
+                <span class="country-name">Maldives</span>
+                <span class="country-code">+960</span>
+              </div>
+              <div class="country-item" data-code="+223" data-flag="https://flagcdn.com/ml.svg" data-name="Mali" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ml.svg" alt="Mali Flag" class="country-flag">
+                <span class="country-name">Mali</span>
+                <span class="country-code">+223</span>
+              </div>
+              <div class="country-item" data-code="+356" data-flag="https://flagcdn.com/mt.svg" data-name="Malta" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/mt.svg" alt="Malta Flag" class="country-flag">
+                <span class="country-name">Malta</span>
+                <span class="country-code">+356</span>
+              </div>
+              <div class="country-item" data-code="+692" data-flag="https://flagcdn.com/mh.svg" data-name="Marshall Islands" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/mh.svg" alt="Marshall Islands Flag" class="country-flag">
+                <span class="country-name">Marshall Islands</span>
+                <span class="country-code">+692</span>
+              </div>
+              <div class="country-item" data-code="+596" data-flag="https://flagcdn.com/mq.svg" data-name="Martinique" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/mq.svg" alt="Martinique Flag" class="country-flag">
+                <span class="country-name">Martinique</span>
+                <span class="country-code">+596</span>
+              </div>
+              <div class="country-item" data-code="+222" data-flag="https://flagcdn.com/mr.svg" data-name="Mauritania" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/mr.svg" alt="Mauritania Flag" class="country-flag">
+                <span class="country-name">Mauritania</span>
+                <span class="country-code">+222</span>
+              </div>
+              <div class="country-item" data-code="+230" data-flag="https://flagcdn.com/mu.svg" data-name="Mauritius" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/mu.svg" alt="Mauritius Flag" class="country-flag">
+                <span class="country-name">Mauritius</span>
+                <span class="country-code">+230</span>
+              </div>
+              <div class="country-item" data-code="+262" data-flag="https://flagcdn.com/yt.svg" data-name="Mayotte" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/yt.svg" alt="Mayotte Flag" class="country-flag">
+                <span class="country-name">Mayotte</span>
+                <span class="country-code">+262</span>
+              </div>
+              <div class="country-item" data-code="+52" data-flag="https://flagcdn.com/mx.svg" data-name="Mexico" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/mx.svg" alt="Mexico Flag" class="country-flag">
+                <span class="country-name">Mexico</span>
+                <span class="country-code">+52</span>
+              </div>
+              <div class="country-item" data-code="+691" data-flag="https://flagcdn.com/fm.svg" data-name="Micronesia, Federated States of" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/fm.svg" alt="Micronesia, Federated States of Flag" class="country-flag">
+                <span class="country-name">Micronesia, Federated States of</span>
+                <span class="country-code">+691</span>
+              </div>
+              <div class="country-item" data-code="+373" data-flag="https://flagcdn.com/md.svg" data-name="Moldova, Republic of" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/md.svg" alt="Moldova, Republic of Flag" class="country-flag">
+                <span class="country-name">Moldova, Republic of</span>
+                <span class="country-code">+373</span>
+              </div>
+              <div class="country-item" data-code="+377" data-flag="https://flagcdn.com/mc.svg" data-name="Monaco" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/mc.svg" alt="Monaco Flag" class="country-flag">
+                <span class="country-name">Monaco</span>
+                <span class="country-code">+377</span>
+              </div>
+              <div class="country-item" data-code="+976" data-flag="https://flagcdn.com/mn.svg" data-name="Mongolia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/mn.svg" alt="Mongolia Flag" class="country-flag">
+                <span class="country-name">Mongolia</span>
+                <span class="country-code">+976</span>
+              </div>
+              <div class="country-item" data-code="+382" data-flag="https://flagcdn.com/me.svg" data-name="Montenegro" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/me.svg" alt="Montenegro Flag" class="country-flag">
+                <span class="country-name">Montenegro</span>
+                <span class="country-code">+382</span>
+              </div>
+              <div class="country-item" data-code="+1664" data-flag="https://flagcdn.com/ms.svg" data-name="Montserrat" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ms.svg" alt="Montserrat Flag" class="country-flag">
+                <span class="country-name">Montserrat</span>
+                <span class="country-code">+1664</span>
+              </div>
+              <div class="country-item" data-code="+212" data-flag="https://flagcdn.com/ma.svg" data-name="Morocco" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ma.svg" alt="Morocco Flag" class="country-flag">
+                <span class="country-name">Morocco</span>
+                <span class="country-code">+212</span>
+              </div>
+              <div class="country-item" data-code="+258" data-flag="https://flagcdn.com/mz.svg" data-name="Mozambique" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/mz.svg" alt="Mozambique Flag" class="country-flag">
+                <span class="country-name">Mozambique</span>
+                <span class="country-code">+258</span>
+              </div>
+              <div class="country-item" data-code="+95" data-flag="https://flagcdn.com/mm.svg" data-name="Myanmar" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/mm.svg" alt="Myanmar Flag" class="country-flag">
+                <span class="country-name">Myanmar</span>
+                <span class="country-code">+95</span>
+              </div>
+              <div class="country-item" data-code="+264" data-flag="https://flagcdn.com/na.svg" data-name="Namibia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/na.svg" alt="Namibia Flag" class="country-flag">
+                <span class="country-name">Namibia</span>
+                <span class="country-code">+264</span>
+              </div>
+              <div class="country-item" data-code="+674" data-flag="https://flagcdn.com/nr.svg" data-name="Nauru" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/nr.svg" alt="Nauru Flag" class="country-flag">
+                <span class="country-name">Nauru</span>
+                <span class="country-code">+674</span>
+              </div>
+              <div class="country-item" data-code="+977" data-flag="https://flagcdn.com/np.svg" data-name="Nepal" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/np.svg" alt="Nepal Flag" class="country-flag">
+                <span class="country-name">Nepal</span>
+                <span class="country-code">+977</span>
+              </div>
+              <div class="country-item" data-code="+31" data-flag="https://flagcdn.com/nl.svg" data-name="Netherlands" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/nl.svg" alt="Netherlands Flag" class="country-flag">
+                <span class="country-name">Netherlands</span>
+                <span class="country-code">+31</span>
+              </div>
+              <div class="country-item" data-code="+599" data-flag="https://flagcdn.com/an.svg" data-name="Netherlands Antilles" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/an.svg" alt="Netherlands Antilles Flag" class="country-flag">
+                <span class="country-name">Netherlands Antilles</span>
+                <span class="country-code">+599</span>
+              </div>
+              <div class="country-item" data-code="+687" data-flag="https://flagcdn.com/nc.svg" data-name="New Caledonia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/nc.svg" alt="New Caledonia Flag" class="country-flag">
+                <span class="country-name">New Caledonia</span>
+                <span class="country-code">+687</span>
+              </div>
+              <div class="country-item" data-code="+64" data-flag="https://flagcdn.com/nz.svg" data-name="New Zealand" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/nz.svg" alt="New Zealand Flag" class="country-flag">
+                <span class="country-name">New Zealand</span>
+                <span class="country-code">+64</span>
+              </div>
+              <div class="country-item" data-code="+505" data-flag="https://flagcdn.com/ni.svg" data-name="Nicaragua" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ni.svg" alt="Nicaragua Flag" class="country-flag">
+                <span class="country-name">Nicaragua</span>
+                <span class="country-code">+505</span>
+              </div>
+              <div class="country-item" data-code="+227" data-flag="https://flagcdn.com/ne.svg" data-name="Niger" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ne.svg" alt="Niger Flag" class="country-flag">
+                <span class="country-name">Niger</span>
+                <span class="country-code">+227</span>
+              </div>
+              <div class="country-item" data-code="+234" data-flag="https://flagcdn.com/ng.svg" data-name="Nigeria" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ng.svg" alt="Nigeria Flag" class="country-flag">
+                <span class="country-name">Nigeria</span>
+                <span class="country-code">+234</span>
+              </div>
+              <div class="country-item" data-code="+683" data-flag="https://flagcdn.com/nu.svg" data-name="Niue" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/nu.svg" alt="Niue Flag" class="country-flag">
+                <span class="country-name">Niue</span>
+                <span class="country-code">+683</span>
+              </div>
+              <div class="country-item" data-code="+672" data-flag="https://flagcdn.com/nf.svg" data-name="Norfolk Island" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/nf.svg" alt="Norfolk Island Flag" class="country-flag">
+                <span class="country-name">Norfolk Island</span>
+                <span class="country-code">+672</span>
+              </div>
+              <div class="country-item" data-code="+1670" data-flag="https://flagcdn.com/mp.svg" data-name="Northern Mariana Islands" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/mp.svg" alt="Northern Mariana Islands Flag" class="country-flag">
+                <span class="country-name">Northern Mariana Islands</span>
+                <span class="country-code">+1670</span>
+              </div>
+              <div class="country-item" data-code="+47" data-flag="https://flagcdn.com/no.svg" data-name="Norway" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/no.svg" alt="Norway Flag" class="country-flag">
+                <span class="country-name">Norway</span>
+                <span class="country-code">+47</span>
+              </div>
+              <div class="country-item" data-code="+968" data-flag="https://flagcdn.com/om.svg" data-name="Oman" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/om.svg" alt="Oman Flag" class="country-flag">
+                <span class="country-name">Oman</span>
+                <span class="country-code">+968</span>
+              </div>
+              <div class="country-item" data-code="+92" data-flag="https://flagcdn.com/pk.svg" data-name="Pakistan" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/pk.svg" alt="Pakistan Flag" class="country-flag">
+                <span class="country-name">Pakistan</span>
+                <span class="country-code">+92</span>
+              </div>
+              <div class="country-item" data-code="+680" data-flag="https://flagcdn.com/pw.svg" data-name="Palau" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/pw.svg" alt="Palau Flag" class="country-flag">
+                <span class="country-name">Palau</span>
+                <span class="country-code">+680</span>
+              </div>
+              <div class="country-item" data-code="+970" data-flag="https://flagcdn.com/ps.svg" data-name="Palestinian Territory, Occupied" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ps.svg" alt="Palestinian Territory, Occupied Flag" class="country-flag">
+                <span class="country-name">Palestinian Territory, Occupied</span>
+                <span class="country-code">+970</span>
+              </div>
+              <div class="country-item" data-code="+507" data-flag="https://flagcdn.com/pa.svg" data-name="Panama" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/pa.svg" alt="Panama Flag" class="country-flag">
+                <span class="country-name">Panama</span>
+                <span class="country-code">+507</span>
+              </div>
+              <div class="country-item" data-code="+675" data-flag="https://flagcdn.com/pg.svg" data-name="Papua New Guinea" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/pg.svg" alt="Papua New Guinea Flag" class="country-flag">
+                <span class="country-name">Papua New Guinea</span>
+                <span class="country-code">+675</span>
+              </div>
+              <div class="country-item" data-code="+595" data-flag="https://flagcdn.com/py.svg" data-name="Paraguay" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/py.svg" alt="Paraguay Flag" class="country-flag">
+                <span class="country-name">Paraguay</span>
+                <span class="country-code">+595</span>
+              </div>
+              <div class="country-item" data-code="+51" data-flag="https://flagcdn.com/pe.svg" data-name="Peru" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/pe.svg" alt="Peru Flag" class="country-flag">
+                <span class="country-name">Peru</span>
+                <span class="country-code">+51</span>
+              </div>
+              <div class="country-item" data-code="+63" data-flag="https://flagcdn.com/ph.svg" data-name="Philippines" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ph.svg" alt="Philippines Flag" class="country-flag">
+                <span class="country-name">Philippines</span>
+                <span class="country-code">+63</span>
+              </div>
+              <div class="country-item" data-code="+870" data-flag="https://flagcdn.com/pn.svg" data-name="Pitcairn" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/pn.svg" alt="Pitcairn Flag" class="country-flag">
+                <span class="country-name">Pitcairn</span>
+                <span class="country-code">+870</span>
+              </div>
+              <div class="country-item" data-code="+48" data-flag="https://flagcdn.com/pl.svg" data-name="Poland" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/pl.svg" alt="Poland Flag" class="country-flag">
+                <span class="country-name">Poland</span>
+                <span class="country-code">+48</span>
+              </div>
+              <div class="country-item" data-code="+351" data-flag="https://flagcdn.com/pt.svg" data-name="Portugal" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/pt.svg" alt="Portugal Flag" class="country-flag">
+                <span class="country-name">Portugal</span>
+                <span class="country-code">+351</span>
+              </div>
+              <div class="country-item" data-code="+1787" data-flag="https://flagcdn.com/pr.svg" data-name="Puerto Rico" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/pr.svg" alt="Puerto Rico Flag" class="country-flag">
+                <span class="country-name">Puerto Rico</span>
+                <span class="country-code">+1787</span>
+              </div>
+              <div class="country-item" data-code="+974" data-flag="https://flagcdn.com/qa.svg" data-name="Qatar" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/qa.svg" alt="Qatar Flag" class="country-flag">
+                <span class="country-name">Qatar</span>
+                <span class="country-code">+974</span>
+              </div>
+              <div class="country-item" data-code="+262" data-flag="https://flagcdn.com/re.svg" data-name="Reunion" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/re.svg" alt="Reunion Flag" class="country-flag">
+                <span class="country-name">Reunion</span>
+                <span class="country-code">+262</span>
+              </div>
+              <div class="country-item" data-code="+40" data-flag="https://flagcdn.com/ro.svg" data-name="Romania" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ro.svg" alt="Romania Flag" class="country-flag">
+                <span class="country-name">Romania</span>
+                <span class="country-code">+40</span>
+              </div>
+              <div class="country-item" data-code="+7" data-flag="https://flagcdn.com/ru.svg" data-name="Russian Federation" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ru.svg" alt="Russian Federation Flag" class="country-flag">
+                <span class="country-name">Russian Federation</span>
+                <span class="country-code">+7</span>
+              </div>
+              <div class="country-item" data-code="+250" data-flag="https://flagcdn.com/rw.svg" data-name="Rwanda" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/rw.svg" alt="Rwanda Flag" class="country-flag">
+                <span class="country-name">Rwanda</span>
+                <span class="country-code">+250</span>
+              </div>
+              <div class="country-item" data-code="+290" data-flag="https://flagcdn.com/sh.svg" data-name="Saint Helena" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/sh.svg" alt="Saint Helena Flag" class="country-flag">
+                <span class="country-name">Saint Helena</span>
+                <span class="country-code">+290</span>
+              </div>
+              <div class="country-item" data-code="+1869" data-flag="https://flagcdn.com/kn.svg" data-name="Saint Kitts and Nevis" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/kn.svg" alt="Saint Kitts and Nevis Flag" class="country-flag">
+                <span class="country-name">Saint Kitts and Nevis</span>
+                <span class="country-code">+1869</span>
+              </div>
+              <div class="country-item" data-code="+1758" data-flag="https://flagcdn.com/lc.svg" data-name="Saint Lucia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/lc.svg" alt="Saint Lucia Flag" class="country-flag">
+                <span class="country-name">Saint Lucia</span>
+                <span class="country-code">+1758</span>
+              </div>
+              <div class="country-item" data-code="+508" data-flag="https://flagcdn.com/pm.svg" data-name="Saint Pierre and Miquelon" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/pm.svg" alt="Saint Pierre and Miquelon Flag" class="country-flag">
+                <span class="country-name">Saint Pierre and Miquelon</span>
+                <span class="country-code">+508</span>
+              </div>
+              <div class="country-item" data-code="+1784" data-flag="https://flagcdn.com/vc.svg" data-name="Saint Vincent and the Grenadines" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/vc.svg" alt="Saint Vincent and the Grenadines Flag" class="country-flag">
+                <span class="country-name">Saint Vincent and the Grenadines</span>
+                <span class="country-code">+1784</span>
+              </div>
+              <div class="country-item" data-code="+685" data-flag="https://flagcdn.com/ws.svg" data-name="Samoa" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ws.svg" alt="Samoa Flag" class="country-flag">
+                <span class="country-name">Samoa</span>
+                <span class="country-code">+685</span>
+              </div>
+              <div class="country-item" data-code="+378" data-flag="https://flagcdn.com/sm.svg" data-name="San Marino" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/sm.svg" alt="San Marino Flag" class="country-flag">
+                <span class="country-name">San Marino</span>
+                <span class="country-code">+378</span>
+              </div>
+              <div class="country-item" data-code="+239" data-flag="https://flagcdn.com/st.svg" data-name="Sao Tome and Principe" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/st.svg" alt="Sao Tome and Principe Flag" class="country-flag">
+                <span class="country-name">Sao Tome and Principe</span>
+                <span class="country-code">+239</span>
+              </div>
+              <div class="country-item" data-code="+966" data-flag="https://flagcdn.com/sa.svg" data-name="Saudi Arabia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/sa.svg" alt="Saudi Arabia Flag" class="country-flag">
+                <span class="country-name">Saudi Arabia</span>
+                <span class="country-code">+966</span>
+              </div>
+              <div class="country-item" data-code="+221" data-flag="https://flagcdn.com/sn.svg" data-name="Senegal" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/sn.svg" alt="Senegal Flag" class="country-flag">
+                <span class="country-name">Senegal</span>
+                <span class="country-code">+221</span>
+              </div>
+              <div class="country-item" data-code="+381" data-flag="https://flagcdn.com/rs.svg" data-name="Serbia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/rs.svg" alt="Serbia Flag" class="country-flag">
+                <span class="country-name">Serbia</span>
+                <span class="country-code">+381</span>
+              </div>
+              <div class="country-item" data-code="+248" data-flag="https://flagcdn.com/sc.svg" data-name="Seychelles" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/sc.svg" alt="Seychelles Flag" class="country-flag">
+                <span class="country-name">Seychelles</span>
+                <span class="country-code">+248</span>
+              </div>
+              <div class="country-item" data-code="+232" data-flag="https://flagcdn.com/sl.svg" data-name="Sierra Leone" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/sl.svg" alt="Sierra Leone Flag" class="country-flag">
+                <span class="country-name">Sierra Leone</span>
+                <span class="country-code">+232</span>
+              </div>
+              <div class="country-item" data-code="+65" data-flag="https://flagcdn.com/sg.svg" data-name="Singapore" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/sg.svg" alt="Singapore Flag" class="country-flag">
+                <span class="country-name">Singapore</span>
+                <span class="country-code">+65</span>
+              </div>
+              <div class="country-item" data-code="+421" data-flag="https://flagcdn.com/sk.svg" data-name="Slovakia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/sk.svg" alt="Slovakia Flag" class="country-flag">
+                <span class="country-name">Slovakia</span>
+                <span class="country-code">+421</span>
+              </div>
+              <div class="country-item" data-code="+386" data-flag="https://flagcdn.com/si.svg" data-name="Slovenia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/si.svg" alt="Slovenia Flag" class="country-flag">
+                <span class="country-name">Slovenia</span>
+                <span class="country-code">+386</span>
+              </div>
+              <div class="country-item" data-code="+677" data-flag="https://flagcdn.com/sb.svg" data-name="Solomon Islands" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/sb.svg" alt="Solomon Islands Flag" class="country-flag">
+                <span class="country-name">Solomon Islands</span>
+                <span class="country-code">+677</span>
+              </div>
+              <div class="country-item" data-code="+252" data-flag="https://flagcdn.com/so.svg" data-name="Somalia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/so.svg" alt="Somalia Flag" class="country-flag">
+                <span class="country-name">Somalia</span>
+                <span class="country-code">+252</span>
+              </div>
+              <div class="country-item" data-code="+27" data-flag="https://flagcdn.com/za.svg" data-name="South Africa" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/za.svg" alt="South Africa Flag" class="country-flag">
+                <span class="country-name">South Africa</span>
+                <span class="country-code">+27</span>
+              </div>
+              <div class="country-item" data-code="+211" data-flag="https://flagcdn.com/ss.svg" data-name="South Sudan" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ss.svg" alt="South Sudan Flag" class="country-flag">
+                <span class="country-name">South Sudan</span>
+                <span class="country-code">+211</span>
+              </div>
+              <div class="country-item" data-code="+34" data-flag="https://flagcdn.com/es.svg" data-name="Spain" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/es.svg" alt="Spain Flag" class="country-flag">
+                <span class="country-name">Spain</span>
+                <span class="country-code">+34</span>
+              </div>
+              <div class="country-item" data-code="+94" data-flag="https://flagcdn.com/lk.svg" data-name="Sri Lanka" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/lk.svg" alt="Sri Lanka Flag" class="country-flag">
+                <span class="country-name">Sri Lanka</span>
+                <span class="country-code">+94</span>
+              </div>
+              <div class="country-item" data-code="+249" data-flag="https://flagcdn.com/sd.svg" data-name="Sudan" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/sd.svg" alt="Sudan Flag" class="country-flag">
+                <span class="country-name">Sudan</span>
+                <span class="country-code">+249</span>
+              </div>
+              <div class="country-item" data-code="+597" data-flag="https://flagcdn.com/sr.svg" data-name="Suriname" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/sr.svg" alt="Suriname Flag" class="country-flag">
+                <span class="country-name">Suriname</span>
+                <span class="country-code">+597</span>
+              </div>
+              <div class="country-item" data-code="+47" data-flag="https://flagcdn.com/sj.svg" data-name="Svalbard and Jan Mayen" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/sj.svg" alt="Svalbard and Jan Mayen Flag" class="country-flag">
+                <span class="country-name">Svalbard and Jan Mayen</span>
+                <span class="country-code">+47</span>
+              </div>
+              <div class="country-item" data-code="+268" data-flag="https://flagcdn.com/sz.svg" data-name="Swaziland" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/sz.svg" alt="Swaziland Flag" class="country-flag">
+                <span class="country-name">Swaziland</span>
+                <span class="country-code">+268</span>
+              </div>
+              <div class="country-item" data-code="+46" data-flag="https://flagcdn.com/se.svg" data-name="Sweden" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/se.svg" alt="Sweden Flag" class="country-flag">
+                <span class="country-name">Sweden</span>
+                <span class="country-code">+46</span>
+              </div>
+              <div class="country-item" data-code="+41" data-flag="https://flagcdn.com/ch.svg" data-name="Switzerland" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ch.svg" alt="Switzerland Flag" class="country-flag">
+                <span class="country-name">Switzerland</span>
+                <span class="country-code">+41</span>
+              </div>
+              <div class="country-item" data-code="+963" data-flag="https://flagcdn.com/sy.svg" data-name="Syrian Arab Republic" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/sy.svg" alt="Syrian Arab Republic Flag" class="country-flag">
+                <span class="country-name">Syrian Arab Republic</span>
+                <span class="country-code">+963</span>
+              </div>
+              <div class="country-item" data-code="+886" data-flag="https://flagcdn.com/tw.svg" data-name="Taiwan, Province of China" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/tw.svg" alt="Taiwan, Province of China Flag" class="country-flag">
+                <span class="country-name">Taiwan, Province of China</span>
+                <span class="country-code">+886</span>
+              </div>
+              <div class="country-item" data-code="+992" data-flag="https://flagcdn.com/tj.svg" data-name="Tajikistan" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/tj.svg" alt="Tajikistan Flag" class="country-flag">
+                <span class="country-name">Tajikistan</span>
+                <span class="country-code">+992</span>
+              </div>
+              <div class="country-item" data-code="+255" data-flag="https://flagcdn.com/tz.svg" data-name="Tanzania, United Republic of" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/tz.svg" alt="Tanzania, United Republic of Flag" class="country-flag">
+                <span class="country-name">Tanzania, United Republic of</span>
+                <span class="country-code">+255</span>
+              </div>
+              <div class="country-item" data-code="+66" data-flag="https://flagcdn.com/th.svg" data-name="Thailand" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/th.svg" alt="Thailand Flag" class="country-flag">
+                <span class="country-name">Thailand</span>
+                <span class="country-code">+66</span>
+              </div>
+              <div class="country-item" data-code="+670" data-flag="https://flagcdn.com/tl.svg" data-name="Timor-Leste" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/tl.svg" alt="Timor-Leste Flag" class="country-flag">
+                <span class="country-name">Timor-Leste</span>
+                <span class="country-code">+670</span>
+              </div>
+              <div class="country-item" data-code="+228" data-flag="https://flagcdn.com/tg.svg" data-name="Togo" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/tg.svg" alt="Togo Flag" class="country-flag">
+                <span class="country-name">Togo</span>
+                <span class="country-code">+228</span>
+              </div>
+              <div class="country-item" data-code="+690" data-flag="https://flagcdn.com/tk.svg" data-name="Tokelau" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/tk.svg" alt="Tokelau Flag" class="country-flag">
+                <span class="country-name">Tokelau</span>
+                <span class="country-code">+690</span>
+              </div>
+              <div class="country-item" data-code="+676" data-flag="https://flagcdn.com/to.svg" data-name="Tonga" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/to.svg" alt="Tonga Flag" class="country-flag">
+                <span class="country-name">Tonga</span>
+                <span class="country-code">+676</span>
+              </div>
+              <div class="country-item" data-code="+1868" data-flag="https://flagcdn.com/tt.svg" data-name="Trinidad and Tobago" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/tt.svg" alt="Trinidad and Tobago Flag" class="country-flag">
+                <span class="country-name">Trinidad and Tobago</span>
+                <span class="country-code">+1868</span>
+              </div>
+              <div class="country-item" data-code="+216" data-flag="https://flagcdn.com/tn.svg" data-name="Tunisia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/tn.svg" alt="Tunisia Flag" class="country-flag">
+                <span class="country-name">Tunisia</span>
+                <span class="country-code">+216</span>
+              </div>
+              <div class="country-item" data-code="+90" data-flag="https://flagcdn.com/tr.svg" data-name="Turkey" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/tr.svg" alt="Turkey Flag" class="country-flag">
+                <span class="country-name">Turkey</span>
+                <span class="country-code">+90</span>
+              </div>
+              <div class="country-item" data-code="+993" data-flag="https://flagcdn.com/tm.svg" data-name="Turkmenistan" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/tm.svg" alt="Turkmenistan Flag" class="country-flag">
+                <span class="country-name">Turkmenistan</span>
+                <span class="country-code">+993</span>
+              </div>
+              <div class="country-item" data-code="+1649" data-flag="https://flagcdn.com/tc.svg" data-name="Turks and Caicos Islands" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/tc.svg" alt="Turks and Caicos Islands Flag" class="country-flag">
+                <span class="country-name">Turks and Caicos Islands</span>
+                <span class="country-code">+1649</span>
+              </div>
+              <div class="country-item" data-code="+688" data-flag="https://flagcdn.com/tv.svg" data-name="Tuvalu" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/tv.svg" alt="Tuvalu Flag" class="country-flag">
+                <span class="country-name">Tuvalu</span>
+                <span class="country-code">+688</span>
+              </div>
+              <div class="country-item" data-code="+256" data-flag="https://flagcdn.com/ug.svg" data-name="Uganda" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ug.svg" alt="Uganda Flag" class="country-flag">
+                <span class="country-name">Uganda</span>
+                <span class="country-code">+256</span>
+              </div>
+              <div class="country-item" data-code="+380" data-flag="https://flagcdn.com/ua.svg" data-name="Ukraine" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ua.svg" alt="Ukraine Flag" class="country-flag">
+                <span class="country-name">Ukraine</span>
+                <span class="country-code">+380</span>
+              </div>
+              <div class="country-item" data-code="+971" data-flag="https://flagcdn.com/ae.svg" data-name="United Arab Emirates" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ae.svg" alt="United Arab Emirates Flag" class="country-flag">
+                <span class="country-name">United Arab Emirates</span>
+                <span class="country-code">+971</span>
+              </div>
+              <div class="country-item" data-code="+44" data-flag="https://flagcdn.com/gb.svg" data-name="United Kingdom" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/gb.svg" alt="United Kingdom Flag" class="country-flag">
+                <span class="country-name">United Kingdom</span>
+                <span class="country-code">+44</span>
+              </div>
+              <div class="country-item" data-code="+1" data-flag="https://flagcdn.com/us.svg" data-name="United States" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/us.svg" alt="United States Flag" class="country-flag">
+                <span class="country-name">United States</span>
+                <span class="country-code">+1</span>
+              </div>
+              <div class="country-item" data-code="+598" data-flag="https://flagcdn.com/uy.svg" data-name="Uruguay" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/uy.svg" alt="Uruguay Flag" class="country-flag">
+                <span class="country-name">Uruguay</span>
+                <span class="country-code">+598</span>
+              </div>
+              <div class="country-item" data-code="+998" data-flag="https://flagcdn.com/uz.svg" data-name="Uzbekistan" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/uz.svg" alt="Uzbekistan Flag" class="country-flag">
+                <span class="country-name">Uzbekistan</span>
+                <span class="country-code">+998</span>
+              </div>
+              <div class="country-item" data-code="+678" data-flag="https://flagcdn.com/vu.svg" data-name="Vanuatu" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/vu.svg" alt="Vanuatu Flag" class="country-flag">
+                <span class="country-name">Vanuatu</span>
+                <span class="country-code">+678</span>
+              </div>
+              <div class="country-item" data-code="+58" data-flag="https://flagcdn.com/ve.svg" data-name="Venezuela" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ve.svg" alt="Venezuela Flag" class="country-flag">
+                <span class="country-name">Venezuela</span>
+                <span class="country-code">+58</span>
+              </div>
+              <div class="country-item" data-code="+84" data-flag="https://flagcdn.com/vn.svg" data-name="Vietnam" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/vn.svg" alt="Vietnam Flag" class="country-flag">
+                <span class="country-name">Vietnam</span>
+                <span class="country-code">+84</span>
+              </div>
+              <div class="country-item" data-code="+1284" data-flag="https://flagcdn.com/vg.svg" data-name="Virgin Islands, British" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/vg.svg" alt="Virgin Islands, British Flag" class="country-flag">
+                <span class="country-name">Virgin Islands, British</span>
+                <span class="country-code">+1284</span>
+              </div>
+              <div class="country-item" data-code="+1340" data-flag="https://flagcdn.com/vi.svg" data-name="Virgin Islands, U.S." onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/vi.svg" alt="Virgin Islands, U.S. Flag" class="country-flag">
+                <span class="country-name">Virgin Islands, U.S.</span>
+                <span class="country-code">+1340</span>
+              </div>
+              <div class="country-item" data-code="+681" data-flag="https://flagcdn.com/wf.svg" data-name="Wallis and Futuna" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/wf.svg" alt="Wallis and Futuna Flag" class="country-flag">
+                <span class="country-name">Wallis and Futuna</span>
+                <span class="country-code">+681</span>
+              </div>
+              <div class="country-item" data-code="+212" data-flag="https://flagcdn.com/eh.svg" data-name="Western Sahara" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/eh.svg" alt="Western Sahara Flag" class="country-flag">
+                <span class="country-name">Western Sahara</span>
+                <span class="country-code">+212</span>
+              </div>
+              <div class="country-item" data-code="+967" data-flag="https://flagcdn.com/ye.svg" data-name="Yemen" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/ye.svg" alt="Yemen Flag" class="country-flag">
+                <span class="country-name">Yemen</span>
+                <span class="country-code">+967</span>
+              </div>
+              <div class="country-item" data-code="+260" data-flag="https://flagcdn.com/zm.svg" data-name="Zambia" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/zm.svg" alt="Zambia Flag" class="country-flag">
+                <span class="country-name">Zambia</span>
+                <span class="country-code">+260</span>
+              </div>
+              <div class="country-item" data-code="+263" data-flag="https://flagcdn.com/zw.svg" data-name="Zimbabwe" onclick="selectCountry(this)">
+                <img src="https://flagcdn.com/zw.svg" alt="Zimbabwe Flag" class="country-flag">
+                <span class="country-name">Zimbabwe</span>
+                <span class="country-code">+263</span>
+              </div>
+              <div class="country-item" data-code="+123" data-emoji="🌙" data-name="Moon" onclick="selectCountry(this)">
+                <span class="country-emoji">🌙</span>
+                <span class="country-name">Moon</span>
+                <span class="country-code">+123</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Your phone number</label>
+          <!-- Placeholder when no country is selected -->
+          <div class="phone-placeholder" id="phone-placeholder">
+            Your phone number
+          </div>
+          <!-- Phone input container when country is selected -->
+          <div class="phone-input-container" id="phone-input-container" style="display: none;">
+            <div class="country-prefix" id="country-prefix"></div>
+            <input type="tel" class="phone-input" id="phone-input" placeholder="" inputmode="numeric">
+          </div>
+        </div>
+        
+        <button type="submit" class="submit-button" id="submit-button" disabled>Next</button>
+      </form>
+      
+      <div class="terms">
+        By signing up for WebChat, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    let selectedCountryElement = document.getElementById('selected-country');
+    let countryDropdown = document.getElementById('country-dropdown');
+    let countryName = document.getElementById('country-name');
+    let countryCode = document.getElementById('country-code');
+    let countryPrefix = document.getElementById('country-prefix');
+    let phoneInput = document.getElementById('phone-input');
+    let selectedFlag = document.getElementById('selected-flag');
+    let selectedFlagImg = document.getElementById('selected-flag-img');
+    let countrySearch = document.getElementById('country-search');
+    let phonePlaceholder = document.getElementById('phone-placeholder');
+    let phoneInputContainer = document.getElementById('phone-input-container');
+    let submitButton = document.getElementById('submit-button');
+    
+    // Country phone lengths (number of digits in phone number)
+    const countryPhoneLengths = {
+      '+93': 9,     // Afghanistan
+      '+355': 9,   // Albania
+      '+213': 9,   // Algeria
+      '+1684': 7,  // American Samoa
+      '+376': 6,   // Andorra
+      '+244': 9,   // Angola
+      '+1264': 7,  // Anguilla
+      '+54': 10,   // Argentina
+      '+374': 8,   // Armenia
+      '+297': 7,   // Aruba
+      '+61': 9,    // Australia
+      '+43': 10,   // Austria
+      '+994': 9,   // Azerbaijan
+      '+1242': 7,  // Bahamas
+      '+973': 8,   // Bahrain
+      '+880': 10,  // Bangladesh
+      '+1246': 7,  // Barbados
+      '+375': 9,   // Belarus
+      '+32': 9,    // Belgium
+      '+501': 7,   // Belize
+      '+229': 8,   // Benin
+      '+1441': 7,  // Bermuda
+      '+975': 8,   // Bhutan
+      '+591': 8,   // Bolivia
+      '+387': 8,   // Bosnia and Herzegovina
+      '+267': 8,   // Botswana
+      '+55': 11,   // Brazil
+      '+246': 7,   // British Indian Ocean Territory
+      '+673': 7,   // Brunei Darussalam
+      '+359': 9,   // Bulgaria
+      '+226': 8,   // Burkina Faso
+      '+257': 8,   // Burundi
+      '+855': 9,   // Cambodia
+      '+237': 9,   // Cameroon
+      '+1': 10,    // Canada
+      '+238': 7,   // Cape Verde
+      '+1345': 7,  // Cayman Islands
+      '+236': 8,   // Central African Republic
+      '+235': 8,   // Chad
+      '+56': 9,    // Chile
+      '+86': 11,   // China
+      '+61': 9,    // Christmas Island
+      '+61': 9,    // Cocos (Keeling) Islands
+      '+57': 10,   // Colombia
+      '+269': 7,   // Comoros
+      '+242': 9,   // Congo
+      '+243': 9,   // Congo, the Democratic Republic of the
+      '+682': 5,   // Cook Islands
+      '+506': 8,   // Costa Rica
+      '+225': 8,   // Cote d'Ivoire
+      '+385': 9,   // Croatia
+      '+53': 8,    // Cuba
+      '+357': 8,   // Cyprus
+      '+420': 9,   // Czech Republic
+      '+45': 8,    // Denmark
+      '+253': 8,   // Djibouti
+      '+1767': 7,  // Dominica
+      '+1809': 7,  // Dominican Republic
+      '+593': 9,   // Ecuador
+      '+20': 10,   // Egypt
+      '+503': 8,   // El Salvador
+      '+240': 9,   // Equatorial Guinea
+      '+291': 6,   // Eritrea
+      '+372': 8,   // Estonia
+      '+251': 9,   // Ethiopia
+      '+500': 5,   // Falkland Islands (Malvinas)
+      '+298': 6,   // Faroe Islands
+      '+679': 5,   // Fiji
+      '+358': 9,   // Finland
+      '+33': 9,    // France
+      '+594': 9,   // French Guiana
+      '+689': 6,   // French Polynesia
+      '+241': 8,   // Gabon
+      '+220': 7,   // Gambia
+      '+995': 9,   // Georgia
+      '+49': 11,   // Germany
+      '+233': 10,  // Ghana
+      '+350': 5,   // Gibraltar
+      '+30': 10,   // Greece
+      '+299': 6,   // Greenland
+      '+1473': 7,  // Grenada
+      '+590': 9,   // Guadeloupe
+      '+1671': 7,  // Guam
+      '+502': 8,   // Guatemala
+      '+224': 8,   // Guinea
+      '+245': 7,   // Guinea-Bissau
+      '+592': 7,   // Guyana
+      '+509': 8,   // Haiti
+      '+379': 5,   // Holy See (Vatican City State)
+      '+504': 8,   // Honduras
+      '+852': 8,   // Hong Kong
+      '+36': 9,    // Hungary
+      '+354': 7,   // Iceland
+      '+91': 10,   // India
+      '+62': 11,   // Indonesia
+      '+98': 10,   // Iran
+      '+964': 10,  // Iraq
+      '+353': 9,   // Ireland
+      '+972': 9,   // Israel
+      '+39': 10,   // Italy
+      '+1876': 7,  // Jamaica
+      '+81': 10,   // Japan
+      '+962': 9,   // Jordan
+      '+7': 10,    // Kazakhstan
+      '+254': 10,  // Kenya
+      '+686': 5,   // Kiribati
+      '+850': 9,   // Korea, Democratic People's Republic of
+      '+82': 10,   // Korea, Republic of
+      '+965': 8,   // Kuwait
+      '+996': 9,   // Kyrgyzstan
+      '+856': 10,  // Lao People's Democratic Republic
+      '+371': 8,   // Latvia
+      '+961': 8,   // Lebanon
+      '+266': 8,   // Lesotho
+      '+231': 7,   // Liberia
+      '+218': 10,  // Libyan Arab Jamahiriya
+      '+423': 7,   // Liechtenstein
+      '+370': 8,   // Lithuania
+      '+352': 9,   // Luxembourg
+      '+853': 8,   // Macao
+      '+389': 8,   // Macedonia, The Former Yugoslav Republic of
+      '+261': 9,   // Madagascar
+      '+265': 9,   // Malawi
+      '+60': 10,   // Malaysia
+      '+960': 7,   // Maldives
+      '+223': 8,   // Mali
+      '+356': 8,   // Malta
+      '+692': 5,   // Marshall Islands
+      '+596': 9,   // Martinique
+      '+222': 8,   // Mauritania
+      '+230': 7,   // Mauritius
+      '+262': 9,   // Mayotte
+      '+52': 10,   // Mexico
+      '+691': 5,   // Micronesia, Federated States of
+      '+373': 8,   // Moldova, Republic of
+      '+377': 6,   // Monaco
+      '+976': 8,   // Mongolia
+      '+382': 8,   // Montenegro
+      '+1664': 7,  // Montserrat
+      '+212': 9,   // Morocco
+      '+258': 9,   // Mozambique
+      '+95': 9,    // Myanmar
+      '+264': 9,   // Namibia
+      '+674': 7,   // Nauru
+      '+977': 10,  // Nepal
+      '+31': 9,    // Netherlands
+      '+599': 7,   // Netherlands Antilles
+      '+687': 6,   // New Caledonia
+      '+64': 9,    // New Zealand
+      '+505': 8,   // Nicaragua
+      '+227': 8,   // Niger
+      '+234': 10,  // Nigeria
+      '+683': 5,   // Niue
+      '+672': 9,   // Norfolk Island
+      '+1670': 7,  // Northern Mariana Islands
+      '+47': 8,    // Norway
+      '+968': 8,   // Oman
+      '+92': 10,   // Pakistan
+      '+680': 7,   // Palau
+      '+970': 9,   // Palestinian Territory, Occupied
+      '+507': 8,   // Panama
+      '+675': 8,   // Papua New Guinea
+      '+595': 10,  // Paraguay
+      '+51': 9,    // Peru
+      '+63': 10,   // Philippines
+      '+870': 5,   // Pitcairn
+      '+48': 9,    // Poland
+      '+351': 9,   // Portugal
+      '+1787': 7,  // Puerto Rico
+      '+974': 8,   // Qatar
+      '+262': 9,   // Reunion
+      '+40': 9,    // Romania
+      '+7': 10,    // Russian Federation
+      '+250': 9,   // Rwanda
+      '+290': 5,   // Saint Helena
+      '+1869': 7,  // Saint Kitts and Nevis
+      '+1758': 7,  // Saint Lucia
+      '+508': 6,   // Saint Pierre and Miquelon
+      '+1784': 7,  // Saint Vincent and the Grenadines
+      '+685': 5,   // Samoa
+      '+378': 5,   // San Marino
+      '+239': 7,   // Sao Tome and Principe
+      '+966': 9,   // Saudi Arabia
+      '+221': 9,   // Senegal
+      '+381': 9,   // Serbia
+      '+248': 7,   // Seychelles
+      '+232': 8,   // Sierra Leone
+      '+65': 8,    // Singapore
+      '+421': 9,   // Slovakia
+      '+386': 9,   // Slovenia
+      '+677': 5,   // Solomon Islands
+      '+252': 9,   // Somalia
+      '+27': 9,    // South Africa
+      '+211': 9,   // South Sudan
+      '+34': 9,    // Spain
+      '+94': 10,   // Sri Lanka
+      '+249': 9,   // Sudan
+      '+597': 7,   // Suriname
+      '+47': 8,    // Svalbard and Jan Mayen
+      '+268': 8,   // Swaziland
+      '+46': 9,    // Sweden
+      '+41': 9,    // Switzerland
+      '+963': 9,   // Syrian Arab Republic
+      '+886': 9,   // Taiwan, Province of China
+      '+992': 9,   // Tajikistan
+      '+255': 10,  // Tanzania, United Republic of
+      '+66': 9,    // Thailand
+      '+670': 8,   // Timor-Leste
+      '+228': 8,   // Togo
+      '+690': 5,   // Tokelau
+      '+676': 5,   // Tonga
+      '+1868': 7,  // Trinidad and Tobago
+      '+216': 8,   // Tunisia
+      '+90': 10,   // Turkey
+      '+993': 8,   // Turkmenistan
+      '+1649': 7,  // Turks and Caicos Islands
+      '+688': 5,   // Tuvalu
+      '+256': 9,   // Uganda
+      '+380': 9,   // Ukraine
+      '+971': 9,   // United Arab Emirates
+      '+44': 10,   // United Kingdom
+      '+1': 10,    // United States
+      '+598': 9,   // Uruguay
+      '+998': 9,   // Uzbekistan
+      '+678': 5,   // Vanuatu
+      '+58': 10,   // Venezuela
+      '+84': 10,   // Vietnam
+      '+1284': 7,  // Virgin Islands, British
+      '+1340': 7,  // Virgin Islands, U.S.
+      '+681': 6,   // Wallis and Futuna
+      '+212': 9,   // Western Sahara
+      '+967': 9,   // Yemen
+      '+260': 9,   // Zambia
+      '+263': 9,   // Zimbabwe
+      '+123': 4    // Moon
+    };
+    
+    // Phone formatting patterns based on length
+    const getPhonePattern = (length) => {
+      switch(length) {
+        case 4: // Moon
+          return {
+            placeholder: '0 000',
+            maxLength: 5, // 4 digits + 1 space
+            format: function(value) {
+              // Remove non-digits
+              value = value.replace(/\D/g, '');
+              // Limit to 4 digits
+              if (value.length > 4) value = value.slice(0, 4);
+              
+              // Format based on length
+              if (value.length === 0) {
+                return '';
+              } else if (value.length === 1) {
+                return value;
+              } else {
+                // Always: first digit + space + rest of digits
+                return value[0] + ' ' + value.substring(1);
+              }
+            },
+            validate: function(value) {
+              // Remove non-digits
+              value = value.replace(/\D/g, '');
+              // Check if exactly 4 digits
+              return value.length === 4;
+            }
+          };
+        case 5: // Many small countries
+          return {
+            placeholder: '00000',
+            maxLength: 5,
+            format: function(value) {
+              // Remove non-digits
+              value = value.replace(/\D/g, '');
+              // Limit to 5 digits
+              if (value.length > 5) value = value.slice(0, 5);
+              return value;
+            },
+            validate: function(value) {
+              // Remove non-digits
+              value = value.replace(/\D/g, '');
+              // Check if exactly 5 digits
+              return value.length === 5;
+            }
+          };
+        case 6: // Many small countries
+          return {
+            placeholder: '000 000',
+            maxLength: 7, // 6 digits + 1 space
+            format: function(value) {
+              // Remove non-digits
+              value = value.replace(/\D/g, '');
+              // Limit to 6 digits
+              if (value.length > 6) value = value.slice(0, 6);
+              
+              // Format based on length
+              if (value.length <= 3) {
+                return value;
+              } else {
+                return value.substring(0, 3) + ' ' + value.substring(3);
+              }
+            },
+            validate: function(value) {
+              // Remove non-digits
+              value = value.replace(/\D/g, '');
+              // Check if exactly 6 digits
+              return value.length === 6;
+            }
+          };
+        case 7: // Many countries
+          return {
+            placeholder: '000 0000',
+            maxLength: 8, // 7 digits + 1 space
+            format: function(value) {
+              // Remove non-digits
+              value = value.replace(/\D/g, '');
+              // Limit to 7 digits
+              if (value.length > 7) value = value.slice(0, 7);
+              
+              // Format based on length
+              if (value.length <= 3) {
+                return value;
+              } else {
+                return value.substring(0, 3) + ' ' + value.substring(3);
+              }
+            },
+            validate: function(value) {
+              // Remove non-digits
+              value = value.replace(/\D/g, '');
+              // Check if exactly 7 digits
+              return value.length === 7;
+            }
+          };
+        case 8: // Many countries
+          return {
+            placeholder: '0000 0000',
+            maxLength: 9, // 8 digits + 1 space
+            format: function(value) {
+              // Remove non-digits
+              value = value.replace(/\D/g, '');
+              // Limit to 8 digits
+              if (value.length > 8) value = value.slice(0, 8);
+              
+              // Format based on length
+              if (value.length <= 4) {
+                return value;
+              } else {
+                return value.substring(0, 4) + ' ' + value.substring(4);
+              }
+            },
+            validate: function(value) {
+              // Remove non-digits
+              value = value.replace(/\D/g, '');
+              // Check if exactly 8 digits
+              return value.length === 8;
+            }
+          };
+        case 9: // Many countries
+          return {
+            placeholder: '000 000 000',
+            maxLength: 11, // 9 digits + 2 spaces
+            format: function(value) {
+              // Remove non-digits
+              value = value.replace(/\D/g, '');
+              // Limit to 9 digits
+              if (value.length > 9) value = value.slice(0, 9);
+              
+              // Format based on length
+              if (value.length <= 3) {
+                return value;
+              } else if (value.length <= 6) {
+                return value.substring(0, 3) + ' ' + value.substring(3);
+              } else {
+                return value.substring(0, 3) + ' ' + value.substring(3, 6) + ' ' + value.substring(6);
+              }
+            },
+            validate: function(value) {
+              // Remove non-digits
+              value = value.replace(/\D/g, '');
+              // Check if exactly 9 digits
+              return value.length === 9;
+            }
+          };
+        case 10: // Many countries including Iran
+          return {
+            placeholder: '000 000 0000',
+            maxLength: 13, // 10 digits + 2 spaces
+            format: function(value) {
+              // Remove non-digits
+              value = value.replace(/\D/g, '');
+              // Limit to 10 digits
+              if (value.length > 10) value = value.slice(0, 10);
+              
+              // Format based on length
+              if (value.length <= 3) {
+                return value;
+              } else if (value.length <= 6) {
+                return value.substring(0, 3) + ' ' + value.substring(3);
+              } else {
+                return value.substring(0, 3) + ' ' + value.substring(3, 6) + ' ' + value.substring(6);
+              }
+            },
+            validate: function(value) {
+              // Remove non-digits
+              value = value.replace(/\D/g, '');
+              // Check if exactly 10 digits
+              return value.length === 10;
+            }
+          };
+        case 11: // Some countries
+          return {
+            placeholder: '0000 000 0000',
+            maxLength: 14, // 11 digits + 2 spaces
+            format: function(value) {
+              // Remove non-digits
+              value = value.replace(/\D/g, '');
+              // Limit to 11 digits
+              if (value.length > 11) value = value.slice(0, 11);
+              
+              // Format based on length
+              if (value.length <= 4) {
+                return value;
+              } else if (value.length <= 7) {
+                return value.substring(0, 4) + ' ' + value.substring(4);
+              } else {
+                return value.substring(0, 4) + ' ' + value.substring(4, 7) + ' ' + value.substring(7);
+              }
+            },
+            validate: function(value) {
+              // Remove non-digits
+              value = value.replace(/\D/g, '');
+              // Check if exactly 11 digits
+              return value.length === 11;
+            }
+          };
+        default: // Fallback for any other length
+          return {
+            placeholder: '000 000 0000',
+            maxLength: 13, // 10 digits + 2 spaces
+            format: function(value) {
+              // Remove non-digits
+              value = value.replace(/\D/g, '');
+              // Limit to 10 digits
+              if (value.length > 10) value = value.slice(0, 10);
+              
+              // Format based on length
+              if (value.length <= 3) {
+                return value;
+              } else if (value.length <= 6) {
+                return value.substring(0, 3) + ' ' + value.substring(3);
+              } else {
+                return value.substring(0, 3) + ' ' + value.substring(3, 6) + ' ' + value.substring(6);
+              }
+            },
+            validate: function(value) {
+              // Remove non-digits
+              value = value.replace(/\D/g, '');
+              // Check if exactly 10 digits
+              return value.length === 10;
+            }
+          };
+      }
+    };
+    
+    function toggleCountryDropdown() {
+      // Clear search and show all countries when opening dropdown
+      countrySearch.value = '';
+      filterCountries();
+      
+      countryDropdown.classList.toggle('active');
+      selectedCountryElement.classList.toggle('active');
+      // Don't focus the search input automatically
+    }
+    
+    function focusSearchInput(event) {
+      event.stopPropagation(); // Prevent event bubbling
+      countrySearch.focus();
+    }
+    
+    function selectCountry(element) {
+      const name = element.getAttribute('data-name');
+      const code = element.getAttribute('data-code');
+      const flag = element.getAttribute('data-flag');
+      const emoji = element.getAttribute('data-emoji');
+      
+      countryName.textContent = name;
+      countryCode.textContent = code;
+      countryPrefix.textContent = code;
+      
+      // Reset flag displays
+      selectedFlag.style.display = 'none';
+      selectedFlagImg.style.display = 'none';
+      
+      // Show appropriate flag
+      if (emoji) {
+        selectedFlag.textContent = emoji;
+        selectedFlag.style.display = 'inline-block';
+      } else if (flag) {
+        selectedFlagImg.src = flag;
+        selectedFlagImg.style.display = 'inline-block';
+      }
+      
+      // Show phone input container and hide placeholder
+      phonePlaceholder.style.display = 'none';
+      phoneInputContainer.style.display = 'flex';
+      
+      // Get phone length for this country
+      const phoneLength = countryPhoneLengths[code] || 10; // Default to 10 if not found
+      
+      // Set phone input format based on country phone length
+      const pattern = getPhonePattern(phoneLength);
+      phoneInput.placeholder = pattern.placeholder;
+      phoneInput.maxLength = pattern.maxLength;
+      phoneInput.value = '';
+      
+      // Focus the phone input
+      phoneInput.focus();
+      
+      // Close dropdown
+      countryDropdown.classList.remove('active');
+      selectedCountryElement.classList.remove('active');
+      countrySearch.value = '';
+    }
+    
+    function filterCountries() {
+      const searchValue = countrySearch.value.toLowerCase();
+      const items = document.querySelectorAll('.country-item');
+      
+      items.forEach(item => {
+        const name = item.getAttribute('data-name').toLowerCase();
+        const code = item.getAttribute('data-code').toLowerCase();
+        // Search in both name and code
+        item.style.display = (name.includes(searchValue) || code.includes(searchValue)) ? 'flex' : 'none';
+      });
+    }
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+      if (!event.target.closest('.country-selector')) {
+        countryDropdown.classList.remove('active');
+        selectedCountryElement.classList.remove('active');
+      }
+    });
+    
+    // Format phone number as user types
+    phoneInput.addEventListener('input', function(e) {
+      const prefix = countryPrefix.textContent;
+      
+      // Only format if a country is selected
+      if (prefix) {
+        const input = e.target;
+        const originalValue = input.value;
+        const cursorPosition = input.selectionStart;
+        
+        // Get phone length for this country
+        const phoneLength = countryPhoneLengths[prefix] || 10; // Default to 10 if not found
+        
+        // Get the pattern for this phone length
+        const pattern = getPhonePattern(phoneLength);
+        
+        // Format the value
+        let formattedValue = pattern.format(originalValue);
+        
+        // Calculate new cursor position
+        let newCursorPosition = cursorPosition;
+        
+        // Special handling for different phone lengths
+        if (phoneLength === 4) {
+          // Moon format
+          // Count digits before cursor in original value
+          const digitsBeforeCursor = originalValue.substring(0, cursorPosition).replace(/\D/g, '').length;
+          
+          if (digitsBeforeCursor === 0) {
+            newCursorPosition = 0;
+          } else if (digitsBeforeCursor === 1) {
+            newCursorPosition = 1;
+          } else {
+            // After first digit, we have a space, so add 1 to position
+            newCursorPosition = digitsBeforeCursor + 1;
+          }
+        } else if (phoneLength === 8) {
+          // Format: XXXX XXXX
+          const digitsBeforeCursor = originalValue.substring(0, cursorPosition).replace(/\D/g, '').length;
+          
+          if (digitsBeforeCursor <= 4) {
+            newCursorPosition = digitsBeforeCursor;
+          } else {
+            // After 4 digits, we have a space, so add 1 to position
+            newCursorPosition = digitsBeforeCursor + 1;
+          }
+        } else {
+          // Handling for other lengths (9, 10, 11)
+          const digitsBeforeCursor = originalValue.substring(0, cursorPosition).replace(/\D/g, '').length;
+          
+          if (digitsBeforeCursor <= 3) {
+            newCursorPosition = digitsBeforeCursor;
+          } else if (digitsBeforeCursor <= 6) {
+            newCursorPosition = digitsBeforeCursor + 1;
+          } else {
+            newCursorPosition = digitsBeforeCursor + 2;
+          }
+        }
+        
+        // Ensure cursor is within bounds
+        if (newCursorPosition > formattedValue.length) {
+          newCursorPosition = formattedValue.length;
+        }
+        
+        // Update the input value and cursor position
+        input.value = formattedValue;
+        input.setSelectionRange(newCursorPosition, newCursorPosition);
+        
+        // Enable/disable submit button based on validation
+        const isValid = pattern.validate(formattedValue);
+        submitButton.disabled = !isValid;
+      }
+    });
+    
+    // Form submission
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const prefix = countryPrefix.textContent;
+      const phoneNumber = phoneInput.value.replace(/\D/g, '');
+      
+      if (!prefix) {
+        alert('Please select a country');
+        return;
+      }
+      
+      if (!phoneNumber) {
+        alert('Please enter your phone number');
+        return;
+      }
+      
+      // Here you would normally send the data to your server
+      alert(`Form submitted!\nCountry: ${countryName.textContent}\nPhone: ${prefix} ${phoneNumber}`);
+    });
+  </script>
+</body>
+</html>
